@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pychache__/
+*.pyc
+.idea/
+.DS_store
+.env
+*.dcm
+data/
