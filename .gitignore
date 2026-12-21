@@ -1,9 +1,9 @@
 .venv/
 venv/
-__pychache__/
+__pycache__/
 *.pyc
 .idea/
-.DS_store
+.DS_Store
 .env
 *.dcm
 data/
