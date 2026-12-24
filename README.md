@@ -1,84 +1,91 @@
 ## DICOM Consolidator
 
-This desktop app unifies in a subfolder the files of a DICOM study originally ordered by various subfolders and also divide it in X parts when the amount of files exceed a configurable limit
-
+This desktop app consolidates DICOM study files from multiple subfolders into a single destination folder, automatically splitting them into multiple parts when the file count exceeds a configurable limit.
 
 ## Problem
 
-The DICOM studies usually are exported in a lot of subfolders per series. Unify manually hundreds or thousands images is a slow process and can lead in human errors. This tool make this in just one-step through a simple UI.
+DICOM studies are typically exported across multiple subfolders (one per series). Manually merging hundreds or thousands of images is slow and prone to human error. This tool automates the process in a single step through a simple UI.
 
 ## Features
 
-- Iterates over subfolders of a folder selected.
-- Order the files in natural way (serie_2 before serie_10).
-- The number of files in the output folder(s) can be set by a configurable limit (1300 default to avoid errors of manual uploads in DCM4CHEE) and create an additional subfolders if is necessary.
-- Do not overwrite: if the name already exists in the output, skips the file.
-- Could be executed again: ignores the files already unified and continues where it leaves before.
-- Deploy a summary of amount of files moved and skipped
+- Iterates over all subfolders of a selected directory.
+- Sorts files in natural order (e.g., `serie_2` before `serie_10`).
+- Supports a configurable file limit per output folder (default: 1,300 to avoid manual upload errors in DCM4CHEE), automatically creating additional subfolders as needed.
+- Does not overwrite existing files: if a filename already exists in the output folder, the file is skipped.
+- Resumable execution: ignores already consolidated files and picks up where it left off.
+- Displays a summary of the number of files moved and skipped.
 
 ## Requirements
 
-- Python 3.8 or above
+- Python 3.8 or higher
 - Tkinter
 
-Only uses standard libraries, without external dependencies. If you already installed Python in macOS with Homebrew and Tkinter is missing:
+Uses only standard libraries with no external dependencies. If you installed Python on macOS via Homebrew and Tkinter is missing, run:
 
+```bash
 brew install python-tk
+```
 
-## USE 
+## Usage
 
-- git clone https://github.com/andersondiaz1802-alt/DCMunifier.git
-- cd DCMunifier
-- python3 main.py
+```bash
+git clone [https://github.com/andersondiaz1802-alt/DCMunifier.git](https://github.com/andersondiaz1802-alt/DCMunifier.git)
+cd DCMunifier
+python3 main.py
+```
 
-The UI is in spanish languaje:
+The UI is in Spanish:
 
-1. Go to "Examinar" and select the principal folder of the study
-2. Press "Consolidar archivo" 
-3. Verify the final result
+1. Click **"Examinar"** and select the main study folder.
+2. Click **"Consolidar archivo"**.
+3. Verify the final result.
 
 ## Example
 
-*Before*
+**Before:**
+```text
 study/
 ├── serie_1/    (900 files)
 └── serie_2/    (900 files)
+```
 
-*After: If there is not duplicated file names*
-estudio/
+**After** *(assuming no duplicate filenames)*:
+```text
+study/
 ├── serie_0/            (1300 files)
 ├── serie_0_parte_2/    (500 files)
 ├── serie_1/            (empty)
 └── serie_2/            (empty)
+```
 
 ## Settings
 
-The limit per folder can be changed in the beggining of main.py:
+The file limit per folder can be changed at the top of `main.py`:
 
+```python
 MAX_ARCHIVOS = 1300
+```
 
-## Known limits
-- Move all the files, without check if is a .dcm file.
-- The files with repeated name are skipped and leads in their original folder
-- The original folders are not deleted.
-- The folders "serie_0" and "serie_0_parte_N" are treated as destination, so their content are not proccesed.
+## Known Limitations
 
-## NEXT STEPS
+- Moves all files without checking whether they are valid `.dcm` files.
+- Files with duplicate names are skipped and left in their original folders.
+- Original folders are not deleted.
+- The `serie_0` and `serie_0_parte_N` folders are treated as destination folders, so their contents are not processed.
 
-1. To validate each file are DICOM with pydicom library
-2. To resolve repeated or duplicated names withput skip images
-3. Add the copy option instead of movde
-4. Add automatic tests
+## Next Steps
 
-## PRIVACY
+1. Validate each file as a DICOM file using the `pydicom` library.
+2. Handle duplicate filenames without skipping images.
+3. Add an option to copy files instead of moving them.
+4. Add automated tests.
 
-This repository do not include any images or patien data
+## Privacy
 
+This repository does not include any medical images or patient data.
 
-## Autor
+## Author
 
-Anderson Diaz https://www.linkedin.com/in/adn09/ - https://github.com/andersondiaz1802-alt
+Anderson Diaz — [LinkedIn](https://www.linkedin.com/in/adn09/) | [GitHub](https://github.com/andersondiaz1802-alt)
 
-*WARNING* The files are moved, not copied. Is recommended to work with a copy of the study
-
-
+> **Warning:** Files are **moved**, not copied. It is strongly recommended to work on a backup copy of the study.
